@@ -85,9 +85,9 @@ For teams that stop consumers for deploys, incidents or a nightly batch window, 
 
 ## Planning disk for stopped consumers on LaserData
 
-> - **Retention follows the slowest stored position.** Message expiry and the topic size limit delete old segments only up to the lowest offset a consumer or consumer group has stored. A group that stops keeps its unread records on disk until it reads them. A group that has not yet stored a position on a partition holds nothing there, so retention can delete records before its first read.
+> - **Retention follows the slowest stored position.** Message expiry and the topic size limit delete old segments only up to the lowest offset a consumer or consumer group has stored. A group that stops keeps its unread records on disk until it reads them.
 > - **Size disk for the longest stop you plan to absorb.** Disk used while a group is stopped is the topic's limit plus the write rate times the length of the stop: here {{growth}} GiB per node for each hour of stop at {{rate}} records/s of 1 KiB records. At that rate a {{drive_gb}} GB drive holds about {{hours_fill}} hours of stop.
-> - **Watch disk and stalled groups.** Laser Streams never deletes records that a stored position still needs, even to make room, so a group that stays stopped can fill the drive. Every node holds the same records, so all three fill together, and a server that can no longer write to its disk can shut down. Keep the drive sized as above and alert on disk used per node (shown per node in the LaserData Cloud console) and on a group whose stored offset has stopped moving.
+> - **Watch disk and stalled groups.** Laser Streams never deletes records that a stored position still needs, even to make room, so keep the drive sized as above and alert on disk used per node (shown per node in the LaserData Cloud console) and on a group whose stored offset has stopped moving.
 > - **Delete a group you have retired.** A consumer group's stored position holds records until the group reads them or is deleted. Deleting a group you no longer run lets retention trim the topic back to its limit at the next cleaner pass.
 
 ## Run it yourself
